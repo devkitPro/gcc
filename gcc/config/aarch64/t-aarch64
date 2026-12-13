@@ -244,10 +244,11 @@ aarch64-narrow-gp-writes.o: $(srcdir)/config/aarch64/aarch64-narrow-gp-writes.cc
 	$(COMPILER) -c $(ALL_COMPILERFLAGS) $(ALL_CPPFLAGS) $(INCLUDES) \
 		$(srcdir)/config/aarch64/aarch64-narrow-gp-writes.cc
 comma=,
-MULTILIB_OPTIONS    = mcmodel=large fPIC
-MULTILIB_DIRNAMES   = large pic
-MULTILIB_REQUIRED   = mcmodel=large fPIC
-MULTILIB_MATCHES    = fPIC=fpic fPIC=fpie fPIC=fPIE
+
+MULTILIB_OPTIONS     = mcpu=cortex-a78c mbranch-protection=pac-ret+b-key
+MULTILIB_DIRNAMES    = a78c pacbret
+MULTILIB_REQUIRED    = mcpu=cortex-a78c mcpu=cortex-a78c/mbranch-protection=pac-ret+b-key
+MULTILIB_MATCHES     = mcpu?cortex-a78c=mcpu?cortex-a78c+crypto
 
 insn-conditions.md: s-check-sve-md
 s-check-sve-md: $(srcdir)/config/aarch64/check-sve-md.awk \
